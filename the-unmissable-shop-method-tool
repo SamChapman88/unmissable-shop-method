@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Unmissable Shop Method — Your Personalised Action Plan</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #f9f7f4;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2.5rem;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    background: #e9873b;
+    border-radius: 50%;
+  }
+
+  .brand-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #888;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .progress-wrap {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 2.5rem;
+  }
+
+  .pip {
+    height: 3px;
+    flex: 1;
+    background: #e0ddd8;
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+
+  .pip.done { background: #e9873b; }
+
+  .step { display: none; }
+  .step.active { display: block; }
+
+  .step-label {
+    font-size: 12px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.6rem;
+  }
+
+  .step-q {
+    font-size: 22px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .step-sub {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 1.75rem;
+    line-height: 1.65;
+  }
+
+  .opts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 1.75rem;
+  }
+
+  .opts.two-col { grid-template-columns: 1fr 1fr; }
+
+  .opt {
+    padding: 13px 16px;
+    border: 1px solid #e0ddd8;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #1a1a1a;
+    background: #fff;
+    text-align: left;
+    transition: border-color 0.15s, background 0.15s;
+    line-height: 1.45;
+  }
+
+  .opt:hover { border-color: #e9873b; background: #fdf6f0; }
+  .opt.selected { border-color: #e9873b; border-width: 2px; background: #fdf6f0; }
+
+  textarea {
+    width: 100%;
+    border: 1px solid #e0ddd8;
+    border-radius: 8px;
+    padding: 13px 15px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1a1a1a;
+    background: #fff;
+    resize: vertical;
+    min-height: 90px;
+    margin-bottom: 1.5rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  textarea:focus { border-color: #e9873b; }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    background: #e9873b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 26px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .btn-back {
+    background: none;
+    border: 1px solid #e0ddd8;
+    color: #999;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .btn-back:hover { border-color: #bbb; }
+
+  .loading {
+    text-align: center;
+    padding: 3rem 0;
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    border: 2px solid #e0ddd8;
+    border-top-color: #e9873b;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 1rem;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  .result { display: none; }
+  .result.active { display: block; }
+
+  .result-headline {
+    font-size: 22px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 1.75rem;
+    line-height: 1.35;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #e0ddd8;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .card.accent { border-color: #e9873b; }
+  .card.tinted { background: #f9f7f4; }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #e9873b;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-label span {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #aaa;
+  }
+
+  .card-message {
+    font-size: 15px;
+    color: #1a1a1a;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .card-hint {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .card-qw {
+    font-size: 15px;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+
+  .action-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0ede8;
+    font-size: 14px;
+    color: #1a1a1a;
+    line-height: 1.55;
+  }
+
+  .action-item:last-child { border-bottom: none; }
+
+  .action-num {
+    min-width: 22px;
+    height: 22px;
+    background: #e9873b;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .priority-immediate { color: #c0392b; }
+  .priority-week { color: #e9873b; }
+  .priority-ongoing { color: #aaa; }
+
+  .btn-deeper {
+    display: inline-block;
+    margin-top: 1.5rem;
+    border: 1px solid #e9873b;
+    color: #e9873b;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    background: none;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .btn-deeper:hover { background: #fdf6f0; }
+
+  .error-card {
+    background: #fff;
+    border: 1px solid #e0ddd8;
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .error-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+  }
+
+  .error-msg {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .error-detail {
+    font-size: 12px;
+    color: #bbb;
+    font-family: monospace;
+    margin-bottom: 1rem;
+  }
+
+  .btn-retry {
+    background: #e9873b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  @media (max-width: 480px) {
+    .opts.two-col { grid-template-columns: 1fr; }
+    .step-q { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div class="brand-name">The Unmissable Shop Method &mdash; Samuel Chapman</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="pip done" id="pip0"></div>
+    <div class="pip" id="pip1"></div>
+    <div class="pip" id="pip2"></div>
+    <div class="pip" id="pip3"></div>
+    <div class="pip" id="pip4"></div>
+    <div class="pip" id="pip5"></div>
+    <div class="pip" id="pip6"></div>
+  </div>
+
+  <div class="step active" id="step0">
+    <div class="step-label">Step 1 of 7</div>
+    <div class="step-q">What type of shop do you run?</div>
+    <div class="step-sub">This shapes every recommendation. Be specific — a gift shop and a clothing boutique need very different approaches outside.</div>
+    <div class="opts">
+      <button class="opt" onclick="selectOpt(this,'s0')">Gift shop / homewares</button>
+      <button class="opt" onclick="selectOpt(this,'s0')">Clothing / accessories / fashion</button>
+      <button class="opt" onclick="selectOpt(this,'s0')">Food / deli / farm shop</button>
+      <button class="opt" onclick="selectOpt(this,'s0')">Health / wellness / beauty</button>
+      <button class="opt" onclick="selectOpt(this,'s0')">Books / stationery / crafts</button>
+      <button class="opt" onclick="selectOpt(this,'s0')">Pet supplies / specialist</button>
+      <button class="opt" onclick="selectOpt(this,'s0')">Children's / toys / nursery</button>
+      <button class="opt" onclick="selectOpt(this,'s0')">Other independent retail</button>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" onclick="next(0)" id="btn0" disabled>Next</button>
+    </div>
+  </div>
+
+  <div class="step" id="step1">
+    <div class="step-label">Step 2 of 7</div>
+    <div class="step-q">Who is your ideal customer?</div>
+    <div class="step-sub">Think of 2–3 customers who were easy to sell to, came back, or spent the most. What do they have in common?</div>
+    <div class="opts">
+      <button class="opt" onclick="selectOpt(this,'s1')">Adults 35–60 who value quality over price</button>
+      <button class="opt" onclick="selectOpt(this,'s1')">Gift buyers — people shopping for others</button>
+      <button class="opt" onclick="selectOpt(this,'s1')">Families with children</button>
+      <button class="opt" onclick="selectOpt(this,'s1')">Young adults, trend-aware shoppers</button>
+      <button class="opt" onclick="selectOpt(this,'s1')">Dog / pet owners</button>
+      <button class="opt" onclick="selectOpt(this,'s1')">People who shop local and avoid big brands</button>
+      <button class="opt" onclick="selectOpt(this,'s1')">Tourists / visitors to the area</button>
+      <button class="opt" onclick="selectOpt(this,'s1')">Professionals looking for something specific</button>
+    </div>
+    <div class="actions">
+      <button class="btn-back" onclick="back(1)">Back</button>
+      <button class="btn-primary" onclick="next(1)" id="btn1" disabled>Next</button>
+    </div>
+  </div>
+
+  <div class="step" id="step2">
+    <div class="step-label">Step 3 of 7</div>
+    <div class="step-q">What does your shopfront look like right now?</div>
+    <div class="step-sub">Be honest. This is the starting point for your biggest wins.</div>
+    <div class="opts">
+      <button class="opt" onclick="selectOpt(this,'s2')">Large, clear windows — good visibility from the street</button>
+      <button class="opt" onclick="selectOpt(this,'s2')">Small or awkward windows — limited display space</button>
+      <button class="opt" onclick="selectOpt(this,'s2')">No window display — I rely on signage and A-boards</button>
+      <button class="opt" onclick="selectOpt(this,'s2')">Side street or low footfall location</button>
+      <button class="opt" onclick="selectOpt(this,'s2')">Inside a market / arcade / shared space</button>
+    </div>
+    <div class="actions">
+      <button class="btn-back" onclick="back(2)">Back</button>
+      <button class="btn-primary" onclick="next(2)" id="btn2" disabled>Next</button>
+    </div>
+  </div>
+
+  <div class="step" id="step3">
+    <div class="step-label">Step 4 of 7</div>
+    <div class="step-q">What is your biggest problem with footfall right now?</div>
+    <div class="opts">
+      <button class="opt" onclick="selectOpt(this,'s3')">People walk past without looking up or slowing down</button>
+      <button class="opt" onclick="selectOpt(this,'s3')">People look but don't come in — they hesitate at the door</button>
+      <button class="opt" onclick="selectOpt(this,'s3')">People come in but don't understand what I sell</button>
+      <button class="opt" onclick="selectOpt(this,'s3')">Local people don't know I exist at all</button>
+      <button class="opt" onclick="selectOpt(this,'s3')">Footfall is inconsistent — good some days, dead others</button>
+    </div>
+    <div class="actions">
+      <button class="btn-back" onclick="back(3)">Back</button>
+      <button class="btn-primary" onclick="next(3)" id="btn3" disabled>Next</button>
+    </div>
+  </div>
+
+  <div class="step" id="step4">
+    <div class="step-label">Step 5 of 7</div>
+    <div class="step-q">Do you have a Google Business Profile set up?</div>
+    <div class="opts two-col">
+      <button class="opt" onclick="selectOpt(this,'s4')">Yes — fully set up and active</button>
+      <button class="opt" onclick="selectOpt(this,'s4')">Yes — but I haven't touched it in a while</button>
+      <button class="opt" onclick="selectOpt(this,'s4')">Basic profile — not complete</button>
+      <button class="opt" onclick="selectOpt(this,'s4')">No — I don't have one</button>
+    </div>
+    <div class="actions">
+      <button class="btn-back" onclick="back(4)">Back</button>
+      <button class="btn-primary" onclick="next(4)" id="btn4" disabled>Next</button>
+    </div>
+  </div>
+
+  <div class="step" id="step5">
+    <div class="step-label">Step 6 of 7</div>
+    <div class="step-q">What do you currently have outside your shop?</div>
+    <div class="step-sub">Select everything that applies.</div>
+    <div class="opts" id="multiOpts">
+      <button class="opt" onclick="toggleMulti(this)">An A-board or chalkboard</button>
+      <button class="opt" onclick="toggleMulti(this)">A window display with products</button>
+      <button class="opt" onclick="toggleMulti(this)">A window headline or message</button>
+      <button class="opt" onclick="toggleMulti(this)">A "come in" invitation sign</button>
+      <button class="opt" onclick="toggleMulti(this)">External fixed signage</button>
+      <button class="opt" onclick="toggleMulti(this)">Nothing — just the door</button>
+    </div>
+    <div class="actions">
+      <button class="btn-back" onclick="back(5)">Back</button>
+      <button class="btn-primary" onclick="next(5)" id="btn5" disabled>Next</button>
+    </div>
+  </div>
+
+  <div class="step" id="step6">
+    <div class="step-label">Step 7 of 7</div>
+    <div class="step-q">What is your shop's one-sentence message right now?</div>
+    <div class="step-sub">Try: "My shop is for _____ who want _____ without _____." Leave it blank if you don't have one yet — that is fine.</div>
+    <textarea id="shopMessage" placeholder="e.g. My shop is for parents who want great kids clothing without paying high street chain prices."></textarea>
+    <div class="actions">
+      <button class="btn-back" onclick="back(6)">Back</button>
+      <button class="btn-primary" onclick="generate()">Build my action plan</button>
+    </div>
+  </div>
+
+  <div class="step" id="stepLoading">
+    <div class="loading">
+      <div class="spinner"></div>
+      <div class="loading-text">Building your personalised plan...</div>
+    </div>
+  </div>
+
+  <div class="result" id="result"></div>
+
+</div>
+
+<script>
+const answers = {};
+
+/* ============================================================
+   PASTE YOUR ANTHROPIC API KEY BELOW (between the quotes)
+   It starts with sk-ant-
+   ============================================================ */
+const API_KEY = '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';
+/* ============================================================ */
+
+function selectOpt(el, key) {
+  el.closest('.opts').querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[key] = el.textContent.trim();
+  const n = parseInt(key.replace('s',''));
+  const btn = document.getElementById('btn' + n);
+  if (btn) btn.disabled = false;
+}
+
+function toggleMulti(el) {
+  el.classList.toggle('selected');
+  const sel = document.querySelectorAll('#multiOpts .opt.selected');
+  document.getElementById('btn5').disabled = sel.length === 0;
+  answers['s5'] = Array.from(sel).map(o => o.textContent.trim()).join(', ');
+}
+
+function next(n) { showStep(n + 1); }
+function back(n) { showStep(n - 1); }
+
+function showStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  let el;
+  if (n === 7) el = document.getElementById('stepLoading');
+  else el = document.getElementById('step' + n);
+  if (el) el.classList.add('active');
+  for (let i = 0; i <= 6; i++) {
+    const p = document.getElementById('pip' + i);
+    if (p) p.classList.toggle('done', i <= n);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function generate() {
+  answers['s6'] = document.getElementById('shopMessage').value.trim();
+  showStep(7);
+
+  const sys = `You are the Unmissable Shop Method AI, built by Sam Chapman. You give personalised, specific action plans based ONLY on the frameworks taught inside the Unmissable Shop Method course. Never give generic retail advice. Never contradict the course content.
+
+Frameworks to stay within:
+- CUSTOMER CLARITY SWITCH: One ideal customer type. Formula: "My shop is mainly for _____ who _____."
+- MIND-READING METHOD: What does the customer want to find, feel, and avoid?
+- ONE-SENTENCE POWER MESSAGE: "If you are a _____ who wants _____ without _____, come to us because _____." Window version: "For _____ who want _____."
+- 30-SECOND SHOPFRONT TEST: Can a stranger instantly tell what the shop sells, feel invited in, see something grabbing their attention, feel a reason to walk in?
+- WINDOW HEADLINE: Eye-level, big, clean, no script fonts. One line. Stops people walking past.
+- HERO PRODUCT: One product only in the window. Changes weekly. Makes the shop clearer, not to sell itself.
+- STORY CARD: Under 30 words. "Why we love this: _____. Perfect for _____." Human, not technical.
+- COME IN INVITATION: 12-15 words. Friendly, no pressure. Removes hesitation. A-frame, window near door, or chalkboard.
+- A-BOARD FRAMEWORKS: Call out the moment they are in, name the customer type, reassure them they are in the right place. One sentence. Big letters. No exclamation marks. Readable in 2 seconds.
+- EXTERNAL WALL SIGNAGE: Signals values through the customer lens. One thing. Readable in 3 seconds. Makes someone feel understood, not impressed.
+- PAVEMENT BARRIERS: Identity-based, situation-based, or reassurance-based. One customer type. One buying moment. Same message for 4-8 weeks.
+- LOCAL VISIBILITY: Google Business Profile, Apple Maps, Bing Places, Facebook Business Page, local directories, community groups, one weekly local post, location tags everywhere.
+- GOOGLE BUSINESS PROFILE: Setup, verification, 10-20 photos, products with benefit-led descriptions, weekly posts, respond to all reviews within 48hrs, monthly insights review.
+- CONSISTENCY PRINCIPLE: Repetition beats rotation. One outside message for 4-8 weeks. Own one visual cue on the street. Look unmistakably open.
+
+Rules:
+- 3-5 specific, immediately actionable steps per section
+- Plain language, direct and practical
+- Tie every piece of advice to the customer type they described
+- Never use em dashes
+- No filler phrases
+- UK English
+- Each action step 2-3 sentences maximum
+- Return ONLY a valid JSON object, no markdown, no backticks:
+{"headline":"short personalised headline","customerMessage":"suggested power message for their shop type and customer","sections":[{"title":"section name","priority":"immediate or this week or ongoing","actions":["action 1","action 2","action 3"]}],"quickWin":"single most important thing to do today"}`;
+
+  const msg = `Shop type: ${answers.s0 || 'Not specified'}
+Ideal customer: ${answers.s1 || 'Not specified'}
+Shopfront situation: ${answers.s2 || 'Not specified'}
+Biggest footfall problem: ${answers.s3 || 'Not specified'}
+Google Business Profile: ${answers.s4 || 'Not specified'}
+What they have outside: ${answers.s5 || 'Not specified'}
+Current shop message: ${answers.s6 || 'None provided'}
+
+Build a personalised Unmissable Shop Method action plan.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': API_KEY,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-allow-browser': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1200,
+        system: sys,
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error('HTTP ' + res.status + ': ' + errText.substring(0, 200));
+    }
+
+    const data = await res.json();
+    const textBlocks = data.content.filter(b => b.type === 'text');
+    if (!textBlocks.length) throw new Error('No text content in response');
+
+    let raw = textBlocks.map(b => b.text).join('');
+    raw = raw.replace(/```json|```/g, '').trim();
+    const plan = JSON.parse(raw);
+    renderPlan(plan);
+
+  } catch(err) {
+    renderError(err.message);
+  }
+}
+
+function priorityClass(p) {
+  if (p === 'immediate') return 'priority-immediate';
+  if (p === 'this week') return 'priority-week';
+  return 'priority-ongoing';
+}
+
+function renderPlan(plan) {
+  const sections = plan.sections.map(s => {
+    const acts = s.actions.map((a, i) => `
+      <div class="action-item">
+        <div class="action-num">${i+1}</div>
+        <div>${a}</div>
+      </div>`).join('');
+    return `
+      <div class="card">
+        <div class="card-label">${s.title} <span class="${priorityClass(s.priority)}">${s.priority}</span></div>
+        ${acts}
+      </div>`;
+  }).join('');
+
+  const result = document.getElementById('result');
+  result.innerHTML = `
+    <div class="result-headline">${plan.headline}</div>
+    <div class="card accent">
+      <div class="card-label">Your suggested shop message</div>
+      <div class="card-message">"${plan.customerMessage}"</div>
+      <div class="card-hint">Simplify to your window headline: For [customer] who want [outcome].</div>
+    </div>
+    <div class="card tinted">
+      <div class="card-label">Quick win today</div>
+      <div class="card-qw">${plan.quickWin}</div>
+    </div>
+    ${sections}
+    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e0ddd8;">
+      <div style="font-size: 13px; color: #aaa; margin-bottom: 0.5rem;">Want to go further?</div>
+      <div style="font-size: 14px; color: #555; line-height: 1.6;">The full Unmissable Shop Method course walks you through every step of this plan in detail, with workbooks and checklists for each phase. Built by Sam Chapman at <a href="https://samuelchapman.com" style="color: #e9873b; text-decoration: none;">samuelchapman.com</a>.</div>
+    </div>
+  `;
+  result.classList.add('active');
+
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderError(errMsg) {
+  const result = document.getElementById('result');
+  result.innerHTML = `
+    <div class="error-card">
+      <div class="error-title">Something went wrong</div>
+      <div class="error-msg">There was a problem generating your plan. This is usually caused by an API key issue. Check the key is correct and the ANTHROPIC_API_KEY placeholder has been replaced.</div>
+      <div class="error-detail">${errMsg}</div>
+      <button class="btn-retry" onclick="location.reload()">Start again</button>
+    </div>
+  `;
+  result.classList.add('active');
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+}
+</script>
+</body>
+</html>
